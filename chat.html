@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>ANHS - COTE | Communication Network</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="grid-bg">
+
+<!-- top bar -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            ◆
+
+        </div>
+
+        <div class="logo-text">
+
+            <div class="logo-title">
+
+                ANHS - COTE
+
+            </div>
+
+            <div class="logo-sub">
+
+                communication network
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="status">
+
+        <div class="status-dot online"></div>
+
+        Connected
+
+    </div>
+
+</nav>
+
+<!-- app -->
+
+<div class="app">
+
+<!-- server rail -->
+
+<div class="server-rail">
+
+<button class="server-btn active">
+
+⌂
+
+</button>
+
+<div class="server-divider"></div>
+
+<button
+id="createGroupButton"
+class="server-btn">
+
++
+
+</button>
+
+<button class="server-btn">
+
+★
+
+</button>
+
+<button class="server-btn">
+
+☰
+
+</button>
+
+</div>
+
+<!-- sidebar -->
+
+<div class="sidebar">
+
+<div class="sidebar-header">
+
+<div class="sidebar-title">
+
+General Chat
+
+</div>
+
+<div class="sidebar-sub">
+
+Student Communication
+
+</div>
+
+<button
+id="newGroup"
+class="btn btn-primary group-btn">
+
+Create Group Chat
+
+</button>
+
+</div>
+
+<div class="channel-list">
+
+<div class="channel-category">
+
+Channels
+
+</div>
+
+<div class="channel active">
+
+<div class="channel-icon">
+
+#
+
+</div>
+
+General
+
+</div>
+
+<div class="channel">
+
+<div class="channel-icon">
+
+#
+
+</div>
+
+Announcements
+
+</div>
+
+<div class="channel">
+
+<div class="channel-icon">
+
+#
+
+</div>
+
+Homework
+
+</div>
+
+<div class="channel">
+
+<div class="channel-icon">
+
+#
+
+</div>
+
+Clubs
+
+</div>
+
+<div class="channel-category">
+
+Direct Messages
+
+</div>
+
+<!-- js inserts friends here -->
+
+<div id="dmList">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- chat -->
+
+<div class="chat-panel">
+
+<div class="chat-header">
+
+<div class="chat-left">
+
+<div class="chat-avatar">
+
+A
+
+</div>
+
+<div>
+
+<div
+id="chatTitle"
+class="chat-name">
+
+General
+
+</div>
+
+<div class="chat-status">
+
+Everyone can chat here.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="chat-actions">
+
+<button class="chat-action">
+
+🔍
+
+</button>
+
+<button class="chat-action">
+
+👥
+
+</button>
+
+<button
+id="settingsButton"
+class="chat-action">
+
+⚙
+
+</button>
+
+</div>
+
+</div>
+
+<!-- messages -->
+
+<div
+id="messages"
+class="messages">
+
+<div class="system-message">
+
+Welcome to the ANHS communication network.
+
+</div>
+
+<!-- example -->
+
+<div class="message">
+
+<div class="avatar-wrap">
+
+<div class="message-avatar">
+
+K
+
+</div>
+
+<div class="avatar-status online">
+
+</div>
+
+</div>
+
+<div class="message-body">
+
+<div class="message-top">
+
+<div class="message-user">
+
+Kaato
+
+</div>
+
+<div class="message-time">
+
+Today • 10:32 AM
+
+</div>
+
+</div>
+
+<div class="message-text">
+
+Looks like the network is finally online.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="message">
+
+<div class="avatar-wrap">
+
+<div class="message-avatar">
+
+R
+
+</div>
+
+<div class="avatar-status offline">
+
+</div>
+
+</div>
+
+<div class="message-body">
+
+<div class="message-top">
+
+<div class="message-user">
+
+RandomUser
+
+</div>
+
+<div class="message-time">
+
+10:34 AM
+
+</div>
+
+</div>
+
+<div class="message-text">
+
+Now we just need Firebase hooked up.
+
+</div>
+
+</div>
+
+</div>
+
+<!-- firebase appends new messages below -->
+
+</div>
+
+<div
+id="typingIndicator"
+class="typing">
+
+</div>
+
+<div class="chat-input">
+
+<div class="chat-input-box">
+
+<input
+
+id="messageInput"
+
+type="text"
+
+placeholder="Send a message..."
+
+autocomplete="off"
+
+>
+
+<button
+id="sendButton"
+class="send-btn">
+
+➜
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+<!-- members -->
+
+<div class="members">
+
+<div class="members-header">
+
+<div class="members-title">
+
+Students
+
+</div>
+
+</div>
+
+<div
+id="memberList"
+class="member-list">
+
+<!-- current user -->
+
+<div class="member">
+
+<div class="avatar-wrap">
+
+<div
+id="selfAvatar"
+class="member-avatar">
+
+?
+
+</div>
+
+<div
+id="selfStatus"
+class="avatar-status online">
+
+</div>
+
+</div>
+
+<div class="member-info">
+
+<div
+id="selfUsername"
+class="member-name">
+
+Loading...
+
+</div>
+
+<div class="member-rank">
+
+You
+
+</div>
+
+</div>
+
+</div>
+
+<!-- firebase inserts users here -->
+
+</div>
+
+</div>
+
+</div>
+
+<!-- profile modal -->
+
+<div
+id="profileModal"
+class="modal">
+
+<div class="modal-box">
+
+<h2 class="modal-title">
+
+Student Profile
+
+</h2>
+
+<div class="profile-card">
+
+<div class="profile-banner">
+
+</div>
+
+<div
+id="profileAvatar"
+class="profile-avatar">
+
+?
+
+</div>
+
+<div
+id="profileUsername"
+class="profile-name">
+
+Loading...
+
+</div>
+
+<div
+id="profileID"
+class="profile-id">
+
+User ID
+
+</div>
+
+<div class="mt-20">
+
+<p class="text-muted">
+
+Email addresses remain private and are never displayed to other students.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="modal-actions">
+
+<button
+id="closeProfile"
+class="btn btn-secondary">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- create group modal -->
+
+<div
+id="groupModal"
+class="modal">
+
+<div class="modal-box">
+
+<h2 class="modal-title">
+
+Create Group Chat
+
+</h2>
+
+<p class="form-subtitle">
+
+Create a new communication channel.
+
+</p>
+
+<div class="input-group">
+
+<label>
+
+Group Name
+
+</label>
+
+<input
+
+id="groupName"
+
+class="input"
+
+type="text"
+
+maxlength="40"
+
+placeholder="Group name"
+
+>
+
+</div>
+
+<div class="modal-actions">
+
+<button
+id="cancelGroup"
+class="btn btn-secondary">
+
+Cancel
+
+</button>
+
+<button
+id="confirmGroup"
+class="btn btn-primary">
+
+Create
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- settings modal -->
+
+<div
+id="settingsModal"
+class="modal">
+
+<div class="modal-box">
+
+<h2 class="modal-title">
+
+Settings
+
+</h2>
+
+<div class="input-group">
+
+<label>
+
+Username
+
+</label>
+
+<input
+
+id="usernameDisplay"
+
+class="input"
+
+type="text"
+
+readonly
+
+>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Authentication Provider
+
+</label>
+
+<input
+
+id="providerDisplay"
+
+class="input"
+
+type="text"
+
+readonly
+
+>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Current Status
+
+</label>
+
+<select
+id="statusSelect"
+class="input">
+
+<option value="online">
+
+Online
+
+</option>
+
+<option value="offline">
+
+Offline
+
+</option>
+
+</select>
+
+</div>
+
+<div class="modal-actions">
+
+<button
+id="logoutButton"
+class="btn btn-primary">
+
+Log Out
+
+</button>
+
+<button
+id="closeSettings"
+class="btn btn-secondary">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- hidden templates -->
+
+<template id="messageTemplate">
+
+<div class="message">
+
+<div class="avatar-wrap">
+
+<div class="message-avatar">
+
+A
+
+</div>
+
+<div class="avatar-status online">
+
+</div>
+
+</div>
+
+<div class="message-body">
+
+<div class="message-top">
+
+<div class="message-user">
+
+Username
+
+</div>
+
+<div class="message-time">
+
+Now
+
+</div>
+
+</div>
+
+<div class="message-text">
+
+Message
+
+</div>
+
+</div>
+
+</div>
+
+</template>
+
+<template id="memberTemplate">
+
+<div class="member">
+
+<div class="avatar-wrap">
+
+<div class="member-avatar">
+
+A
+
+</div>
+
+<div class="avatar-status online">
+
+</div>
+
+</div>
+
+<div class="member-info">
+
+<div class="member-name">
+
+Username
+
+</div>
+
+<div class="member-rank">
+
+Student
+
+</div>
+
+</div>
+
+</div>
+
+</template>
+
+<!-- loading -->
+
+<div
+id="loadingScreen"
+class="loading">
+
+<div class="loader">
+
+</div>
+
+<div class="loading-text">
+
+Connecting...
+
+</div>
+
+</div>
+
+<script type="module" src="firebase.js"></script>
+
+<script type="module" src="auth.js"></script>
+
+<script type="module" src="chat.js"></script>
+
+</body>
+
+</html>

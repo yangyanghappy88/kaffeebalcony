@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>ANHS - COTE | Sign Up</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="grid-bg">
+
+<!-- navbar -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            ◆
+
+        </div>
+
+        <div class="logo-text">
+
+            <div class="logo-title">
+
+                ANHS - COTE
+
+            </div>
+
+            <div class="logo-sub">
+
+                secure communication network
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="status">
+
+        <div class="status-dot online"></div>
+
+        System Online
+
+    </div>
+
+</nav>
+
+<!-- signup -->
+
+<div class="wrapper">
+
+<div class="form-box scanlines database-panel fade-up">
+
+<p class="section-title">
+
+student registration
+
+</p>
+
+<h1 class="form-title">
+
+Create Student Account
+
+</h1>
+
+<p class="form-subtitle">
+
+Register your academy credentials to obtain access to the communication network.
+
+</p>
+
+<form id="signupForm">
+
+<div class="input-group">
+
+<label>
+
+Email
+
+</label>
+
+<input
+
+id="signupEmail"
+
+class="input"
+
+type="email"
+
+placeholder="student@academy.edu"
+
+required
+
+>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Password
+
+</label>
+
+<input
+
+id="signupPassword"
+
+class="input"
+
+type="password"
+
+placeholder="Minimum 6 characters"
+
+required
+
+>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Confirm Password
+
+</label>
+
+<input
+
+id="confirmPassword"
+
+class="input"
+
+type="password"
+
+placeholder="Re-enter password"
+
+required
+
+>
+
+</div>
+
+<button
+
+type="submit"
+
+class="btn btn-primary"
+
+style="width:100%;">
+
+Create Account
+
+</button>
+
+</form>
+
+<div class="divider">
+
+<span>
+
+already registered
+
+</span>
+
+</div>
+
+<a
+href="index.html">
+
+<button
+class="btn btn-secondary"
+style="width:100%;">
+
+Return To Login
+
+</button>
+
+</a>
+
+<p
+id="signupMessage"
+class="footer-note">
+
+Your randomly generated student username will be assigned after your first successful registration.
+
+</p>
+
+</div>
+
+</div>
+
+<script type="module" src="firebase.js"></script>
+
+<script type="module" src="auth.js"></script>
+
+</body>
+
+</html>

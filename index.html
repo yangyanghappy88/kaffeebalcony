@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>ANHS - COTE Connect</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="grid-bg">
+
+<!-- navbar -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            ◆
+
+        </div>
+
+        <div class="logo-text">
+
+            <div class="logo-title">
+
+                ANHS - COTE
+
+            </div>
+
+            <div class="logo-sub">
+
+                student communication interface
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="status">
+
+        <div class="status-dot online"></div>
+
+        System Online
+
+    </div>
+
+</nav>
+
+<!-- auth -->
+
+<div class="wrapper">
+
+<div class="form-box scanlines database-panel fade-up">
+
+<p class="section-title">
+
+student authentication
+
+</p>
+
+<h1 class="form-title">
+
+Access Communication Network
+
+</h1>
+
+<p class="form-subtitle">
+
+Authenticate your student account before connecting to the secured relay.
+
+</p>
+
+<!-- google -->
+
+<button
+id="googleLogin"
+class="btn btn-google">
+
+Continue with Google
+
+</button>
+
+<div class="divider">
+
+<span>
+
+or
+
+</span>
+
+</div>
+
+<!-- email -->
+
+<form id="loginForm">
+
+<div class="input-group">
+
+<label>
+
+Email
+
+</label>
+
+<input
+
+class="input"
+
+type="email"
+
+id="loginEmail"
+
+placeholder="student@academy.edu"
+
+required
+
+>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Password
+
+</label>
+
+<input
+
+class="input"
+
+type="password"
+
+id="loginPassword"
+
+placeholder="••••••••••"
+
+required
+
+>
+
+</div>
+
+<button
+
+class="btn btn-primary"
+
+type="submit"
+
+style="width:100%;">
+
+Log In
+
+</button>
+
+</form>
+
+<p class="footer-note">
+
+No account?
+
+<a href="signup.html">
+
+Create One
+
+</a>
+
+</p>
+
+</div>
+
+</div>
+
+<script type="module" src="firebase.js"></script>
+
+<script type="module" src="auth.js"></script>
+
+</body>
+
+</html>
